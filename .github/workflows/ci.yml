@@ -19,4 +19,4 @@ jobs:
       - name: Testes
         run: dotnet test CityBuilder.sln -c Release --no-build
       - name: Demo headless
-        run: dotnet run --project src/CityBuilder.App -c Release --no-build | tee demo.log && ! grep -q "FAIL" demo.log
+        run: dotnet run --project src/CityBuilder.App -c Release --no-build

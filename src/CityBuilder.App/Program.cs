@@ -207,7 +207,8 @@ Console.WriteLine($"Run B {runB}");
 Console.WriteLine($"-> {(same ? "DETERMINISTIC (PASS)" : "NON-DETERMINISTIC (FAIL)")}");
 
 Console.WriteLine("\nDone.");
-return;
+// Exit code 1 if any self-check failed, so CI and scripts can rely on it.
+return checksumLive == checksumLoaded && liveChecksum == replayChecksum && same ? 0 : 1;
 
 // ------------------------------- helpers -------------------------------
 
