@@ -60,6 +60,26 @@ public class SimulationTests
     }
 
     [Fact]
+    public void Save_e_load_preservam_predios()
+    {
+        GameSimulation live = Scenarios.City(13);
+        live.Factory.CreateBuilding("Residential_Standard_L1", new CityBuilder.Grid.GridCoord(25, 25));
+        live.Factory.CreateBuilding("Residential_Standard_L1", new CityBuilder.Grid.GridCoord(26, 25));
+        Scenarios.Run(live, 30);
+
+        var stream = new MemoryStream();
+        SaveGame.Write(live, stream);
+        stream.Position = 0;
+        var loaded = new GameSimulation(SaveGame.ReadConfig(stream));
+        loaded.Definitions.LoadFrom(Scenarios.Definitions());
+        stream.Position = 0;
+        SaveGame.ReadInto(loaded, stream);
+
+        Assert.Equal(2, loaded.Entities.Store<CityBuilder.Ecs.Components.BuildingComponent>().Count);
+        Assert.Equal(StateChecksum.Compute(live), StateChecksum.Compute(loaded));
+    }
+
+    [Fact]
     public void Replay_do_log_serializado_reproduz_o_estado()
     {
         var codec = CommandCodec.CreateDefault();
