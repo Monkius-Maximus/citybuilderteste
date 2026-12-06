@@ -269,7 +269,7 @@ static ulong ReplayRun(CommandCodec codec, byte[] logBytes, ulong seed, long fin
 
 static void SeedDesirability(GameSimulation sim, GridCoord min, GridCoord max, float amount)
 {
-    Zoning.HeatMap desirability = sim.HeatMaps.GetOrCreate(HeatMapKind.Desirability);
+    CityBuilder.Zoning.HeatMap desirability = sim.HeatMaps.GetOrCreate(HeatMapKind.Desirability);
     for (int y = min.Y; y <= max.Y; y++)
     {
         for (int x = min.X; x <= max.X; x++)

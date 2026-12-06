@@ -4,8 +4,8 @@ namespace CityBuilder.Zoning;
 
 /// <summary>
 /// Semantic classification of a scalar field. These are the "pressures" the cellular
-/// automata read to decide growth: high desirability & land value grow zones; high
-/// pollution & crime decay them.
+/// automata read to decide growth: high desirability and land value grow zones; high
+/// pollution and crime decay them.
 /// </summary>
 public enum HeatMapKind : byte
 {

@@ -200,3 +200,4 @@ public sealed class GameSimulation : ISimulationContext
     /// </summary>
     public VehicleSpawner CreateVehicleSpawner(string vehicleDefinitionId)
         => new(Entities, Factory, GetNetwork(NetworkType.Road), Pathfinder, RoadCongestion, Routes, Events, vehicleDefinitionId);
+}

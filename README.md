@@ -14,12 +14,23 @@ estritamente genéricos de veículos/edifícios (ex.: `CompactHatch_Tier1`).
 |---------|-----|-------|
 | `src/CityBuilder.Core` | `netstandard2.1` | Biblioteca de simulação (sem dependência de engine) |
 | `src/CityBuilder.App`  | `net8.0` | Host de console que roda a simulação headless |
+| `tests/CityBuilder.Core.Tests` | `net8.0` | Testes xUnit da simulação |
 
 ## Rodar
 
 ```bash
 dotnet run --project src/CityBuilder.App
 ```
+
+## Testar
+
+```bash
+dotnet test
+```
+
+`tests/CityBuilder.Core.Tests` cobre determinismo, save/load, replay por log de comandos e o
+ciclo de imposto com undo. A CI (`.github/workflows/ci.yml`) compila com avisos como erro, roda
+os testes e o demo headless a cada push e pull request para `main`.
 
 ## Sistemas incluídos nesta etapa
 
